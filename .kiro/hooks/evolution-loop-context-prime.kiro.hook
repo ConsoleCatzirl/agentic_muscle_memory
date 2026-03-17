@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Evolution Loop Context Prime",
+  "description": "Primes agent context with Evolution Loop awareness on each prompt. Reminds the agent to check for certified skills and to complete the full Evolution Loop lifecycle.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Before executing this task, check .kiro/skills/ for any certified skills relevant to this request. Prioritize using existing skills over manual operations. Remember: this task must complete the full Evolution Loop (Execute → Audit → Evolve → Log)."
+  }
+}

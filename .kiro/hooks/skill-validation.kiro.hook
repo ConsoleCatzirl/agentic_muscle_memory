@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Skill File Validation",
+  "description": "Validates skill files against the SKILL_TEMPLATE when created in the skills directory. Checks YAML frontmatter (name, description required), naming conventions (lowercase, hyphens only), and Evolution Loop compliance documentation.",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      ".kiro/skills/*.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A skill file was just created. Validate it against the skill template in .kiro/knowledge_base/SKILL_TEMPLATE.md: check YAML frontmatter (name and description fields required), naming conventions (lowercase alphanumeric with hyphens only, no leading/trailing hyphens, must match regex ^[a-z0-9]+(-[a-z0-9]+)*$), and Evolution Loop compliance documentation (all 5 framework compliance fields must be present). Report any issues found."
+  }
+}

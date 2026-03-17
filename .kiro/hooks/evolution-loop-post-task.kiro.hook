@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Evolution Loop Post-Task",
+  "description": "Triggers the Evolution Loop audit and evolution phases after task completion. Loads the Reflector skill to audit against the 5 Pillars of Integrity, then loads the Curator skill to analyze for patterns and skill candidacy. Updates the Evolution Log and presents findings to the user.",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The previous task has completed. Execute the AUDIT phase: load the reflector skill via discloseContext and audit the execution against the 5 Pillars of Integrity (Traceability, Security, Simplicity, Idempotency, Constitution Compliance). Then execute the EVOLVE phase: load the curator skill via discloseContext and analyze for patterns, skill candidacy, and promotion opportunities. Update the Evolution Log at .kiro/knowledge_base/EVOLUTION_LOG.md with the session record. Present findings to the user."
+  }
+}
